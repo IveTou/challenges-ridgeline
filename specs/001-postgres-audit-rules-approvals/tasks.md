@@ -18,12 +18,12 @@ Source: `spec.md` and `plan.md` in this folder. Do not implement until `/impleme
   - Done when `src/domain/*.test.ts` accepts valid rule, approval, and audit objects and rejects invalid ones, and `npm run typecheck` passes.
   - Dependencies: none
 
-- [ ] 4. Add Postgres driver and migrate script shell
+- [x] 4. Add Postgres driver and migrate script shell
   - Add `pg` and `@types/pg`. Add `npm run db:migrate` that reads `DATABASE_URL` from the environment.
   - Done when migrate without `DATABASE_URL` exits non-zero and does not print a connection secret, and `npm run typecheck` passes.
   - Dependencies: 2
 
-- [ ] 5. Create approvals, rule_versions, and audit_log
+- [x] 5. Create approvals, rule_versions, and audit_log
   - Add `db/migrations/001_init.sql` for the three tables. Apply it from `db:migrate`.
   - Done when migrate on an empty database creates `approvals`, `rule_versions`, and `audit_log`.
   - Dependencies: 4
@@ -43,7 +43,7 @@ Source: `spec.md` and `plan.md` in this folder. Do not implement until `/impleme
   - Done when tests save and reload `draftId`, `rfqId`, routing, status, and `processedResult`; the row has no raw draft payload; `decidedBy` / `decidedAt` can be written later.
   - Dependencies: 3, 5
 
-- [ ] 9. Implement append-only AuditStore
+- [x] 9. Implement append-only AuditStore
   - Add `src/store/audit-store.ts` and Postgres adapter for `append()`. No update or delete.
   - Done when tests append who, what, when, status before and after, including an error entry.
   - Dependencies: 3, 5
