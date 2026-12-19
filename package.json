@@ -1,0 +1,21 @@
+{
+  "name": "challenges-ridgeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "cli": "tsx/cli.ts",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "express": "^5.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "terminalAllowlist": [
+    "npm run",
+    "npm test",
+    "node",
+    "git status",
+    "git diff",
+    "git add",
+    "git commit"
+  ],
+  "autoRun": {
+    "block_instructions": [
+      "Block any command that runs rm -rf.",
+      "Block any command that uses sudo.",
+      "Block git push with --force.",
+      "Block cat .env or any command that prints .env contents."
+    ]
+  }
+}

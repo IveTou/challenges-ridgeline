@@ -1,0 +1,34 @@
+---
+description: Repository memory for stack, commands, structure, conventions, and workflow
+alwaysApply: true
+---
+
+# Instructions
+
+## Stack
+Node 22 LTS; TypeScript ESM strict; Zod at the HTTP/CLI boundary; tests with node:test via tsx; express.js as HTTP framework.
+
+## Commands
+- dev: `npm run dev` — `tsx src/index.ts` (API on localhost:3000)
+- cli: `npm run cli` — `tsx/cli.ts`
+- test: `npm test` — `node --import tsx --test "src/**/*.test.ts"`
+- typecheck: `npm run typecheck` — `tsc --noEmit`
+
+## Structure
+- `src/domain`: types + Zod, no IO
+- `src/store`: Postgres persistence behind an interface
+- `src/service`: rules
+- `src/http`
+- `src/cli.ts`
+- `specs/`: spec-driven artifacts
+
+## Conventions
+- Layers do not skip: http/cli → service → store
+- External input validated with Zod
+- Domain errors are classes translated at the edge
+- New logic ships with tests
+- typecheck and test always green
+- Never commit secrets or read `.env`
+
+## Workflow
+`/specify` → `/plan` → `/tasks` → `/implement`, with human review between phases. Artifacts under `specs/`.

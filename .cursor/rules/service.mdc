@@ -1,0 +1,7 @@
+---
+description: Service-layer context for src/service
+globs: src/service/**
+alwaysApply: false
+---
+
+Service rules: pure functions where possible; never import from src/http

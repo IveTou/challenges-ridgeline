@@ -1,0 +1,20 @@
+[permission]
+allow = [
+  "Bash(npm run *)",
+  "Bash(npm test)",
+  "Bash(npm test *)",
+  "Bash(node)",
+  "Bash(node *)",
+  "Bash(git status*)",
+  "Bash(git diff*)",
+  "Bash(git add*)",
+  "Bash(git commit*)",
+]
+deny = [
+  "Bash(rm -rf*)",
+  "Bash(sudo)",
+  "Bash(sudo *)",
+  "Bash(git push --force*)",
+  "Bash(git push * --force*)",
+  "Bash(cat .env*)",
+]
