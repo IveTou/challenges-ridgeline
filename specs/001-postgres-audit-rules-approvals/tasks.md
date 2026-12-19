@@ -28,17 +28,17 @@ Source: `spec.md` and `plan.md` in this folder. Do not implement until `/impleme
   - Done when migrate on an empty database creates `approvals`, `rule_versions`, and `audit_log`.
   - Dependencies: 4
 
-- [ ] 6. Seed current policy as rules version 1
+- [x] 6. Seed current policy as rules version 1
   - Add `db/seed_rules_v1.sql` with 15%, 25%, US$ 25,000, confidence 0.85, stock 24h, export 36h, author `system`.
   - Done when after migrate, version 1 exists with those values.
   - Dependencies: 5
 
-- [ ] 7. Implement RuleStore
+- [x] 7. Implement RuleStore
   - Add `src/store/rule-store.ts` and `src/store/postgres/` adapter for `current()` and `append()`.
   - Done when tests show `current()` returns version 1 after seed, append of version 2 leaves version 1 readable, and `current()` returns version 2.
   - Dependencies: 3, 6
 
-- [ ] 8. Implement ApprovalStore
+- [x] 8. Implement ApprovalStore
   - Add `src/store/approval-store.ts` and Postgres adapter for `save()` and `getByDraftId()`.
   - Done when tests save and reload `draftId`, `rfqId`, routing, status, and `processedResult`; the row has no raw draft payload; `decidedBy` / `decidedAt` can be written later.
   - Dependencies: 3, 5
@@ -48,12 +48,12 @@ Source: `spec.md` and `plan.md` in this folder. Do not implement until `/impleme
   - Done when tests append who, what, when, status before and after, including an error entry.
   - Dependencies: 3, 5
 
-- [ ] 10. Fail the approval write when audit insert fails
+- [x] 10. Fail the approval write when audit insert fails
   - Save approval and audit in one transaction in the Postgres adapter.
   - Done when a forced audit failure rolls back the related approval write.
   - Dependencies: 8, 9
 
-- [ ] 11. Confirm the feature gates
+- [x] 11. Confirm the feature gates
   - Run `npm test` and `npm run typecheck`.
   - Done when both commands pass with local Postgres up and `DATABASE_URL` set.
   - Dependencies: 7, 10

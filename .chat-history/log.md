@@ -221,3 +221,15 @@
 - user_prompt: "Briefly inform the user about the task result and perform any follow-up actions (if needed)."
 - assistant_response_summary: "This SIGTERM notice was the same earlier app restart already reported. The current service is still listening on localhost:3000 with titled terminal logs."
 - files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-12-19T10:55:00-03:00"
+- user_prompt: "what is missing?"
+- assistant_response_summary: "Feature 002 is complete. Still missing: 001 seed/RuleStore/ApprovalStore/transactional approval+audit; routing, duplicates, persisting approvals; CLI/HTTP login-list-approve-reject; reading approvers.csv; src/cli.ts and src/http."
+- files_affected: ".chat-history/log.md"
+
+---
+- timestamp: "2026-12-19T10:58:00-03:00"
+- user_prompt: "complete Feature 001 storage that still unfinished"
+- assistant_response_summary: "Finished remaining feature 001 storage: seeded rules version 1, added RuleStore and ApprovalStore, and saved approval plus audit in one transaction that rolls back on audit failure. 53 tests and typecheck passed."
+- files_affected: "db/seed_rules_v1.sql, db/migrations/002_approvals_draft_id.sql, src/store/rule-store.ts, src/store/approval-store.ts, src/store/postgres/rule-store.ts, src/store/postgres/approval-store.ts, src/store/postgres/rule-store.test.ts, src/store/postgres/approval-store.test.ts, src/store/postgres/migrate.ts, src/store/postgres/audit-store.test.ts, specs/001-postgres-audit-rules-approvals/tasks.md, .chat-history/log.md"

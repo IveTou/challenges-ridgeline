@@ -22,6 +22,32 @@ describe("Postgres migrate and AuditStore", () => {
     await pool.end();
   });
 
+  it("seeds rules version 1 after migrate", async () => {
+    const result = await pool.query<{
+      version: number;
+      specialist_discount_pct: string;
+      manager_discount_pct: string;
+      net_total_limit_usd: string;
+      confidence_min: string;
+      stock_max_age_hours: string;
+      export_max_age_hours: string;
+      author: string;
+    }>(
+      `SELECT version, specialist_discount_pct, manager_discount_pct,
+              net_total_limit_usd, confidence_min, stock_max_age_hours,
+              export_max_age_hours, author
+       FROM rule_versions WHERE version = 1`,
+    );
+    assert.equal(result.rowCount, 1);
+    assert.equal(Number(result.rows[0]?.specialist_discount_pct), 15);
+    assert.equal(Number(result.rows[0]?.manager_discount_pct), 25);
+    assert.equal(Number(result.rows[0]?.net_total_limit_usd), 25000);
+    assert.equal(Number(result.rows[0]?.confidence_min), 0.85);
+    assert.equal(Number(result.rows[0]?.stock_max_age_hours), 24);
+    assert.equal(Number(result.rows[0]?.export_max_age_hours), 36);
+    assert.equal(result.rows[0]?.author, "system");
+  });
+
   it("creates approvals, rule_versions, and audit_log", async () => {
     const result = await pool.query<{ table_name: string }>(
       `SELECT table_name
