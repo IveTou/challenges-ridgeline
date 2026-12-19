@@ -24,6 +24,26 @@ export function terminalTitleForAudit(entry: AuditEntry): string {
         : `Draft priced${draft}`;
     case "draft.process":
       return `Draft processing failed${draft}`;
+    case "draft.duplicate":
+      return `Duplicate draft${draft}`;
+    case "draft.route":
+      return `Draft routed${draft}`;
+    case "approval.save":
+      return `Approval saved${draft}`;
+    case "approval.skip":
+      return `Approval already saved${draft}`;
+    case "routing.write":
+      return "Routing results written";
+    case "auth.login":
+      return entry.statusAfter === "logged_in"
+        ? `Login ${entry.actor}`
+        : `Login rejected ${entry.actor}`;
+    case "approval.list":
+      return `Approvals listed ${entry.actor}`;
+    case "approval.approve":
+      return `Approval approved${draft}`;
+    case "approval.reject":
+      return `Approval rejected${draft}`;
     case "startup.error":
       return "Startup error";
     default:

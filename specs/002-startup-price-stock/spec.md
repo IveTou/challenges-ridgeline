@@ -58,7 +58,7 @@ Assume the current time is Monday, October 12, 2026, 09:30 Central when the samp
 - Approval routing to specialist, regional manager, VP, or backup
 - Duplicate detection
 - Persisting approval records or processed quote results in Postgres
-- HTTP or CLI login, list, approve, reject, or rule-change commands
+- HTTP or CLI login, list, approve, or reject commands
 - Loading drafts, products, customers, contract prices, or approvers into Postgres
 - Changing a price without a person
 - Sending a quote to a customer, writing to SAP, or sending email

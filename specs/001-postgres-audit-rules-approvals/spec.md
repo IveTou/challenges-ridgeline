@@ -44,7 +44,7 @@ Those records need one durable Postgres database. The draft file stays the sourc
 
 - Reading or processing `draft_quotes.json`
 - Pricing, stock checks, duplicate detection, and routing logic
-- HTTP or CLI login, list, approve, reject, or rule-change commands
+- HTTP or CLI login, list, approve, or reject commands
 - Wiring the Node service to Postgres
 - Reporting database access and Stock API calls
 - Loading drafts, products, customers, contract prices, or approvers into Postgres

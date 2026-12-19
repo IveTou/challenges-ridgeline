@@ -1,5 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { approverSchema, type Approver } from "../domain/approver.js";
 import {
   contractPriceSchema,
   customerSchema,
@@ -16,6 +17,7 @@ export type ReportingData = {
   products: Product[];
   customers: Customer[];
   contracts: ContractPrice[];
+  approvers: Approver[];
   exportedAt: string;
 };
 
@@ -28,8 +30,32 @@ const requiredFiles = [
   "products.csv",
   "customers.csv",
   "contract_prices.csv",
+  "approvers.csv",
   "export_metadata.json",
 ];
+
+function emptyToNull(value: string | undefined): string | null {
+  const trimmed = value?.trim() ?? "";
+  return trimmed.length === 0 ? null : trimmed;
+}
+
+function parseApprovers(text: string): Approver[] {
+  try {
+    return parseCsv(text).map((row) =>
+      approverSchema.parse({
+        approverId: row.approver_id,
+        name: row.name,
+        role: row.role,
+        region: row.region,
+        backupApproverId: emptyToNull(row.backup_approver_id),
+        outOfOfficeFrom: emptyToNull(row.out_of_office_from),
+        outOfOfficeTo: emptyToNull(row.out_of_office_to),
+      }),
+    );
+  } catch {
+    throw new InvalidInputError("approvers.csv is invalid");
+  }
+}
 
 export class FileReportingStore implements ReportingStore {
   constructor(private readonly directory: string) {}
@@ -78,6 +104,10 @@ export class FileReportingStore implements ReportingStore {
       }),
     );
 
+    const approvers = parseApprovers(
+      await readFile(path.join(this.directory, "approvers.csv"), "utf8"),
+    );
+
     const metadataRaw = JSON.parse(
       await readFile(path.join(this.directory, "export_metadata.json"), "utf8"),
     ) as { exported_at?: string };
@@ -92,6 +122,7 @@ export class FileReportingStore implements ReportingStore {
       products,
       customers,
       contracts,
+      approvers,
       exportedAt: metadata.data.exportedAt,
     };
   }

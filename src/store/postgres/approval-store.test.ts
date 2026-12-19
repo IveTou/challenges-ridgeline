@@ -109,6 +109,67 @@ describe("Postgres ApprovalStore", () => {
     assert.equal(loaded?.decidedAt, "2026-10-12T15:00:00.000Z");
   });
 
+  it("lists only the routed person's current queue", async () => {
+    const specialistDraft = `DQ-${randomUUID()}`;
+    const otherSpecialistDraft = `DQ-${randomUUID()}`;
+    const managerDraft = `DQ-${randomUUID()}`;
+    const vpDraft = `DQ-${randomUUID()}`;
+
+    await store.save({
+      ...sampleApproval(specialistDraft),
+      routedApproverId: "S01",
+    });
+    await store.save({
+      ...sampleApproval(otherSpecialistDraft),
+      routedApproverId: "S02",
+    });
+    await store.save({
+      ...sampleApproval(managerDraft),
+      status: "pending_approver",
+      requiredRole: "regional_manager",
+      routedApproverId: "U01",
+    });
+    await store.save({
+      ...sampleApproval(vpDraft),
+      status: "pending_approver",
+      requiredRole: "vp_sales",
+      routedApproverId: "U05",
+    });
+
+    const specialistQueue = await store.listForApprover("S01", "quote_specialist");
+    const managerQueue = await store.listForApprover("U01", "regional_manager");
+    const vpQueue = await store.listForApprover("U05", "vp_sales");
+
+    assert.equal(
+      specialistQueue.some((row) => row.draftId === specialistDraft),
+      true,
+    );
+    assert.equal(
+      specialistQueue.some((row) => row.draftId === otherSpecialistDraft),
+      false,
+    );
+    assert.equal(
+      specialistQueue.every((row) => row.status === "pending_specialist"),
+      true,
+    );
+    assert.equal(
+      managerQueue.some((row) => row.draftId === managerDraft),
+      true,
+    );
+    assert.equal(
+      managerQueue.every((row) => row.status === "pending_approver"),
+      true,
+    );
+    assert.equal(
+      vpQueue.some((row) => row.draftId === vpDraft),
+      true,
+    );
+    assert.equal(
+      vpQueue.every((row) => row.routedApproverId === "U05"),
+      true,
+    );
+  });
+
   it("rolls back the approval write when the audit insert fails", async () => {
     const auditStore = new PostgresAuditStore(pool);
     const existingAuditId = randomUUID();

@@ -2,6 +2,7 @@ import type pg from "pg";
 import { approvalSchema, type Approval } from "../../domain/approval.js";
 import { auditEntrySchema, type AuditEntry } from "../../domain/audit.js";
 import { AuditWriteError } from "../../domain/errors.js";
+import type { ApproverRole } from "../../domain/approver.js";
 import type { ApprovalStore } from "../approval-store.js";
 
 type ApprovalRow = {
@@ -116,6 +117,21 @@ export class PostgresApprovalStore implements ApprovalStore {
     );
     const row = result.rows[0];
     return row ? mapApproval(row) : null;
+  }
+
+  async listForApprover(
+    approverId: string,
+    role: ApproverRole,
+  ): Promise<Approval[]> {
+    const status =
+      role === "quote_specialist" ? "pending_specialist" : "pending_approver";
+    const result = await this.pool.query<ApprovalRow>(
+      `SELECT * FROM approvals
+       WHERE routed_approver_id = $1 AND status = $2
+       ORDER BY created_at, draft_id`,
+      [approverId, status],
+    );
+    return result.rows.map(mapApproval);
   }
 
   async saveWithAudit(approval: Approval, entry: AuditEntry): Promise<void> {
